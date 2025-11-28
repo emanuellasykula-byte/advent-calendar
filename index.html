@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>12 Days of Achievements</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 40px;
+    font-family: "Mountains of Christmas", serif;
+    color: #fff;
+    background: #0c5a27;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ---------------- RIBBON ONLY ------------------ */
+.ribbon {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    background: repeating-linear-gradient(
+        45deg,
+        #ff0000 0, #ff0000 10px,
+        #ffffff 10px, #ffffff 20px
+    );
+    z-index: 3000;
+}
+
+/* ---------------- MANY SWAYING BAUBLES ------------------ */
+.baubles {
+    position: fixed;
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 35px;
+    z-index: 3000;
+}
+
+.bauble {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    position: relative;
+    animation: sway 3s ease-in-out infinite;
+}
+
+.bauble::before {
+    content: "";
+    width: 3px;
+    height: 25px;
+    background: #ffffff;
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.bauble:nth-child(odd) {
+    background: radial-gradient(circle, #ff2020, #a40000);
+}
+.bauble:nth-child(even) {
+    background: radial-gradient(circle, #ffd34d, #d4a000);
+}
+
+.bauble:nth-child(1) { animation-delay: 0s; }
+.bauble:nth-child(2) { animation-delay: 0.6s; }
+.bauble:nth-child(3) { animation-delay: 1.2s; }
+.bauble:nth-child(4) { animation-delay: 1.8s; }
+.bauble:nth-child(5) { animation-delay: 0.9s; }
+.bauble:nth-child(6) { animation-delay: 1.4s; }
+.bauble:nth-child(7) { animation-delay: 2s; }
+.bauble:nth-child(8) { animation-delay: 2.5s; }
+
+@keyframes sway {
+    0%,100% { transform: rotate(0deg); }
+    50%     { transform: rotate(10deg); }
+}
+
+/* ---------------- TITLE ------------------ */
+h1 {
+    text-align: center;
+    font-size: 4rem;
+    margin-top: 120px;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 12px #000;
+}
+
+/* Background glow */
+.calendar-glow {
+    position: absolute;
+    top: 160px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1000px;
+    height: 900px;
+    background: radial-gradient(circle, rgba(255,230,150,0.25), transparent 70%);
+    z-index: 0;
+}
+
+/* ---------------- GRID ------------------ */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+.door-wrapper {
+    position: relative;
+    perspective: 800px;
+}
+
+.door {
+    background: rgba(180,0,0,0.9);
+    border: 3px solid #fff;
+    border-radius: 10px;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    cursor: pointer;
+    position: relative;
+    transform-origin: left center;
+    transition: transform 0.8s ease;
+    box-shadow: 0 0 15px rgba(255,255,255,0.4);
+}
+
+.door.open {
+    transform: rotateY(-100deg);
+}
+
+.door::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 12px;
+    border: 3px dashed rgba(255,255,255,0.7);
+    box-shadow: 0 0 12px rgba(255,255,255,0.6);
+}
+
+/* Achievement */
+.achievement {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-size: 1.4rem;
+    opacity: 0;
+    transition: 0.7s ease;
+    pointer-events: none;
+}
+
+.achievement.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Sparkle burst */
+.sparkle {
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    top: -10%;
+    left: -10%;
+    background: radial-gradient(circle, rgba(255,255,255,0.8), transparent 60%);
+    opacity: 0;
+    transform: scale(0.4);
+    pointer-events: none;
+    transition: 0.4s ease-out;
+}
+.sparkle.show {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* ---------------- SNOW ------------------ */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 1em;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 2000;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Bottom snow */
+.bottom-snow {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: linear-gradient(to top, #fff, transparent);
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* ---------------- CANDY CANE DROPS ------------------ */
+.cane {
+    position: fixed;
+    top: -50px;
+    font-size: 30px;
+    pointer-events: none;
+    animation: drop 10s linear infinite;
+    z-index: 3000;
+}
+@keyframes drop {
+    0%   { transform: translateY(-50px) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* ---------------- ELVES (BLINK + RANDOM BOUNCE) ------------------ */
+.elf {
+    width: 140px;
+    margin: 10px;
+    animation: bounce 1.3s infinite ease-in-out, blink 6s infinite ease-in-out;
+    transform-origin: bottom center;
+}
+
+.elf:nth-child(1) { animation-duration: 1.4s, 6s; }
+.elf:nth-child(2) { animation-duration: 1.6s, 7s; }
+.elf:nth-child(3) { animation-duration: 1.5s, 8s; }
+.elf:nth-child(4) { animation-duration: 1.7s, 6.5s; }
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes blink {
+    0%, 96%, 100% { filter: brightness(1); }
+    97%, 99% { filter: brightness(0.6); }
+}
+
+.left-elves {
+    position: fixed;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    z-index: 1500;
+    pointer-events: none;
+}
+
+.right-elves {
+    position: fixed;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    grid-template-rows: auto auto auto;
+    gap: 12px;
+    z-index: 1500;
+    pointer-events: none;
+}
+
+.right-top-elf { display: flex; justify-content: center; }
+.right-row { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+
+/* ---------------- SOUNDCLOUD BOTTOM LEFT ------------------ */
+.soundcloud-player {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 260px;
+    height: 60px;
+    z-index: 5000;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Ribbon -->
+<div class="ribbon"></div>
+
+<!-- MANY baubles -->
+<div class="baubles">
+    <div class="bauble"></div>
+    <div class="bauble"></div>
+    <div class="bauble"></div>
+    <div class="bauble"></div>
+    <div class="bauble"></div>
+    <div class="bauble"></div>
+    <div class="bauble"></div>
+    <div class="bauble"></div>
+</div>
+
+<!-- SoundCloud bottom-left -->
+<div class="soundcloud-player">
+<iframe 
+  width="260" height="60" scrolling="no" frameborder="no" allow="autoplay"
+  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/gwich/the-twelve-days-of-christmas&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false">
+</iframe>
+</div>
+
+<!-- Candy cane drops -->
+<script>
+function dropCane() {
+    const cane = document.createElement("div");
+    cane.classList.add("cane");
+    cane.style.left = Math.random() * 100 + "vw";
+    cane.textContent = "🍭";
+    document.body.appendChild(cane);
+    setTimeout(() => cane.remove(), 11000);
+}
+setInterval(dropCane, 10000);
+</script>
+
+<!-- Glow -->
+<div class="calendar-glow"></div>
+
+<h1>🎁 12 Days of Achievements 🎄</h1>
+
+<!-- Elves -->
+<div class="left-elves">
+    <img src="elf1.png" class="elf">
+    <img src="elf9.png" class="elf">
+    <img src="elf3.png" class="elf">
+    <img src="elf4.png" class="elf">
+</div>
+
+<div class="right-elves">
+    <div class="right-top-elf"><img src="elf6.png" class="elf"></div>
+    <div class="right-row"><img src="elf5.png" class="elf"><img src="elf7.png" class="elf"></div>
+    <div class="right-row"><img src="elf8.png" class="elf"><img src="elf2.png" class="elf"></div>
+</div>
+
+<!-- Calendar -->
+<div class="grid">
+
+    <div class="door-wrapper"><div class="door">1</div><div class="achievement">S&R: Aysen joining the team</div><div class="sparkle"></div></div>
+    <div class="door-wrapper"><div class="door">2</div><div class="achievement">S&R: Clinic amendment project</div><div class="sparkle"></div></div>
+    <div class="door-wrapper"><div class="door">3</div><div class="achievement">S&R: GHH move</div><div class="sparkle"></div></div>
+    <div class="door-wrapper"><div class="door">4</div><div class="achievement">PAC: Supporting the wider teams</div><div class="sparkle"></div></div>
+    <div classdoor-wrapper"><div class="door">5</div><div class="achievement">PAC: Taking on RIVIAM & PBL Initiative</div><div class="sparkle"></div></div>
+    <div class="door-wrapper"><div class="door">6</div><div class="achievement">PAC: Team training & progressing</div><div class="sparkle"></div></div>
+    <div class="door-wrapper"><div class="door">7</div><div class="achievement">RTT: Cleared ELFT Podiatry backlog</div><div class="sparkle"></div></div>
+    <div class="door-wrapper"><div class="door">8</div><div class="achievement">DERM: Introduced PBL in Dermatology</div><div class="sparkle"></div></div>
+    <div class="door-wrapper"><div class="door">9</div><div class="achievement">PCO: CPL clearance of 3000 patients</div><div class="sparkle"></div></div>
+    <div class="door-wrapper"><div class="door">10</div><div class="achievement">Pathway: Diagnostic Tracker clearance</div><div class="sparkle"></div></div>
+    <div class="door-wrapper"><div class="door">11</div><div class="achievement">Pathway: Inbound 126,423 referrals processed</div><div class="sparkle"></div></div>
+    <div class="door-wrapper"><div class="door">12</div><div class="achievement">Pathways: 87,390 external referrals sent!</div><div class="sparkle"></div></div>
+
+</div>
+
+<!-- Bottom snow -->
+<div class="bottom-snow"></div>
+
+<!-- Snowfall -->
+<script>
+for (let i = 0; i < 50; i++) {
+    let s = document.createElement("div");
+    s.classList.add("snowflake");
+    s.textContent = "❄";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.fontSize = (10 + Math.random() * 15) + "px";
+    s.style.animationDuration = (6 + Math.random() * 8) + "s";
+    s.style.opacity = Math.random();
+    document.body.appendChild(s);
+}
+</script>
+
+<!-- Door script -->
+<script>
+const jingle = new Audio("https://assets.mixkit.co/sfx/preview/mixkit-bell-ring-933.mp3");
+
+document.querySelectorAll('.door-wrapper').forEach(wrap => {
+    const door = wrap.querySelector('.door');
+    const achievement = wrap.querySelector('.achievement');
+    const sparkle = wrap.querySelector('.sparkle');
+
+    door.addEventListener('click', () => {
+        door.classList.toggle('open');
+        achievement.classList.toggle('show');
+
+        sparkle.classList.add("show");
+        setTimeout(() => sparkle.classList.remove("show"), 500);
+
+        jingle.currentTime = 0;
+        jingle.play();
+    });
+});
+</script>
+
+</body>
+</html>
